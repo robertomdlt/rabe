@@ -42,5 +42,19 @@ button[aria-pressed=true] { background: var(--teja); color: #fff; }
 #notaAviso { color: #8b2a16; margin: 8px 0; min-height: 1.4em; }
 #notaLista { list-style: none; padding: 0; max-width: 720px; }
 #notaLista li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid #d9cdb2; }
+#efectos { position: fixed; z-index: 3; right: max(12px, env(safe-area-inset-right)); top: calc(68px + env(safe-area-inset-top)); width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 92px); overflow: auto; padding: 14px 16px 16px; border-radius: 12px; background: var(--cal); box-shadow: 0 10px 34px rgba(30, 24, 16, .35); }
+#efectos header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+#efectos h2 { font: 700 23px/1.1 Georgia, serif; margin: 0; }
+#efectos button { background: #fff; border: 1px solid #cdbf9f; }
+#efectosLista button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 14px; text-align: left; background: none; border: 0; border-top: 1px solid #d9cdb2; border-radius: 0; padding: 11px 2px; }
+#efectosLista b, #efectosLista small { display: block; }
+#efectosLista small { font-size: 14px; color: #6a5f4c; }
+#efectosLista i { flex: none; width: 50px; height: 28px; border-radius: 14px; background: #b9ad95; position: relative; transition: background .2s; }
+#efectosLista i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; }
+#efectosLista [aria-checked=true] i { background: var(--teja); }
+#efectosLista [aria-checked=true] i::after { transform: translateX(22px); }
+#efectosFuera { width: 100%; margin-top: 10px; }
+#efectosFuera:disabled { opacity: .5; cursor: default; }
+@media (max-width: 620px) { #efectos { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; right: 12px; width: auto; max-height: 60dvh; } }
 @media (max-width: 620px) { #botones { flex-direction: column; align-items: stretch; } #calle { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
