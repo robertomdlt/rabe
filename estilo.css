@@ -27,6 +27,13 @@ button[aria-pressed=true] { background: var(--teja); color: #fff; }
 #plano h2 { font: 700 28px/1.1 Georgia, serif; margin: 0; }
 #plano button { background: #fff; border: 1px solid #cdbf9f; }
 #sitios { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+#leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 12px; font-size: 16px; }
+#leyenda label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+#leyenda input { width: 20px; height: 20px; margin: 0; accent-color: #1f9d4d; }
+#leyenda span::before { content: ''; display: inline-block; width: 34px; height: 8px; margin-right: 8px; border-radius: 4px; vertical-align: 2px; background: #1f9d4d; }
+#leyenda .medias::before { border-radius: 0; background: repeating-linear-gradient(90deg, #f2b705 0 10px, transparent 10px 12px); }
+#leyenda .falta::before { border-radius: 0; background: radial-gradient(circle at 4px 4px, #d4351c 3.6px, transparent 4px) 0 0 / 13px 8px repeat-x; }
+#leyenda.apagada span { display: none; }
 #mapa { width: min(100%, 900px); aspect-ratio: 1; display: block; border-radius: 8px; cursor: crosshair; }
 #creditos { font-size: 14px; max-width: 80ch; }
 #mira { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: rgba(255, 255, 255, .8); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); pointer-events: none; }
