@@ -19,7 +19,11 @@ button[aria-pressed=true] { background: var(--teja); color: #fff; }
 #calle { position: fixed; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); font: 700 22px/1.2 Georgia, serif; color: #fff; text-shadow: 0 1px 5px rgba(0, 0, 0, .75); max-width: 52vw; }
 #vel { position: fixed; left: max(16px, env(safe-area-inset-left)); top: calc(66px + env(safe-area-inset-top)); font: 700 20px/1 Georgia, serif; color: #fff; text-shadow: 0 1px 5px rgba(0, 0, 0, .75); font-variant-numeric: tabular-nums; pointer-events: none; }
 #vel[hidden], #bTimbre[hidden] { display: none; }
-#botones { position: fixed; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 60vw; }
+#botones { position: fixed; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); display: flex; gap: 8px; align-items: flex-start; justify-content: flex-end; max-width: 66vw; pointer-events: none; }
+#botones button { pointer-events: auto; }
+#opciones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+#bMenu { flex: none; background: var(--tinta); color: #fff; }
+#botones.cerrado #opciones { display: none; }
 #palanca { position: fixed; width: 124px; height: 124px; border-radius: 50%; left: calc(24px + env(safe-area-inset-left)); bottom: calc(30px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .22); border: 2px solid rgba(255, 255, 255, .55); pointer-events: none; }
 #palanca i { position: absolute; left: 36px; top: 36px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .85); }
 #plano { position: fixed; inset: 0; background: var(--cal); padding: 16px clamp(14px, 4vw, 44px); overflow: auto; -webkit-overflow-scrolling: touch; }
@@ -63,5 +67,5 @@ button[aria-pressed=true] { background: var(--teja); color: #fff; }
 #efectosFuera { width: 100%; margin-top: 10px; }
 #efectosFuera:disabled { opacity: .5; cursor: default; }
 @media (max-width: 620px) { #efectos { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; right: 12px; width: auto; max-height: 60dvh; } }
-@media (max-width: 620px) { #botones { flex-direction: column; align-items: stretch; } #calle { font-size: 19px; } }
+@media (max-width: 620px) { #botones { flex-direction: column-reverse; justify-content: flex-start; align-items: flex-end; } #opciones { flex-direction: column; align-items: stretch; } #calle { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
