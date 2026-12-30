@@ -30,6 +30,7 @@ three.js: https://threejs.org
 The MIT License
 
 Copyright © 2010-2026 three.js authors
+Copyright © 2018 Garrett Johnson (three-mesh-bvh, https://github.com/gkjohnson/three-mesh-bvh, también MIT)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
