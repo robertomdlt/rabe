@@ -1,0 +1,106 @@
+/* 1299, pedido por el usuario: el estilo común de los menús. Barra abajo (al lado con el móvil tumbado), hojas blancas y la flecha amarilla del Camino.
+   Para usarlo en otro menú (coche, salas, Counter): las variables --m-… y las clases m-hoja, m-cab, m-x, m-boton, m-fila, m-elige y m-foto. No hace falta tocar nada de aquí. */
+:root {
+  --m-noche: #0e1d47; --m-azul: #1d3f94; --m-azul2: #2c55b8; --m-letra: #142c6b; --m-suave: #48598a; --m-esmalte: #fbfcfd; --m-claro: #e4ecfa; --m-claro2: #d3e0f7; --m-raya: #d8e2f4; --m-apagado: #7f92bd; --m-flecha: #f5b800; --m-aviso: #a8431f;
+  --m-radio: 12px; --m-hoja: 20px; --m-sombra: 0 -6px 30px #0b173747;
+  --m-ab: env(safe-area-inset-bottom, 0px); --m-de: env(safe-area-inset-right, 0px); --m-iz: env(safe-area-inset-left, 0px); --m-ar: env(safe-area-inset-top, 0px);
+  --m-barra: calc(72px + var(--m-ab)); --m-lado: 0px; /* lo que ocupa la barra: abajo o al lado */
+}
+
+/* --- piezas sueltas --- */
+.m-hoja { position: fixed; z-index: 1; left: 0; right: 0; bottom: var(--m-barra); box-sizing: border-box; max-height: calc(100dvh - var(--m-barra) - 56px); overflow: auto; overscroll-behavior: contain; padding: 0 16px 18px; border-radius: var(--m-hoja) var(--m-hoja) 0 0; background: var(--m-esmalte); color: var(--m-letra); box-shadow: var(--m-sombra); pointer-events: auto; scrollbar-width: thin; scrollbar-color: #b6c5e4 transparent; animation: m-sube .18s ease-out; }
+@keyframes m-sube { from { transform: translateY(24px); opacity: 0; } }
+.m-cab { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 -16px; padding: 12px 16px 8px; background: var(--m-esmalte); }
+.m-cab h2 { margin: 0; font: 800 24px/1.2 "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; }
+.m-x { position: relative; flex: none; width: 46px; height: 46px; min-height: 0; padding: 0; border-radius: 50%; background: var(--m-claro); color: var(--m-azul); font-size: 0; }
+.m-x::before { content: ''; position: absolute; left: 13px; top: 13px; width: 20px; height: 20px; background: linear-gradient(currentColor 0 0) center / 100% 2.4px no-repeat, linear-gradient(currentColor 0 0) center / 2.4px 100% no-repeat; transform: rotate(45deg); }
+.m-x:hover { background: var(--m-claro2); }
+.m-tit { margin: 16px 0 8px; font: 700 16px/1.25 "Segoe UI", system-ui, sans-serif; }
+.m-boton { min-height: 48px; padding: 10px 16px; border: 0; border-radius: var(--m-radio); background: var(--m-claro); color: var(--m-letra); font-weight: 600; }
+.m-boton:hover { background: var(--m-claro2); }
+.m-boton.fuerte { background: var(--m-azul); color: #fff; font-weight: 700; } .m-boton.fuerte:hover { background: var(--m-azul2); }
+.m-fila { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 54px; padding: 6px 2px; border: 0; border-top: 1px solid var(--m-raya); border-radius: 0; background: none; color: inherit; font-size: 17px; font-weight: 600; line-height: 1.25; text-align: left; }
+.m-fila:hover { background: #f0f5fd; }
+.m-fila svg, .m-elige svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .m-fila svg { color: var(--m-azul); }
+.m-fila b, .m-fila small { display: block; } .m-fila b { font-weight: 600; } .m-fila small { font-size: 14px; font-weight: 400; color: var(--m-suave); }
+.m-fila > i, .m-fila[aria-pressed]::after { content: ''; flex: none; width: 52px; height: 30px; margin-left: auto; border-radius: 15px; background: radial-gradient(circle at 15px 50%, #fff 11.5px, #fff0 12px) 0 0 / 100% 100% no-repeat var(--m-apagado); transition: background-color .15s; }
+.m-fila[aria-checked=true] > i, .m-fila[aria-pressed=true]::after { background: radial-gradient(circle at 37px 50%, #fff 11.5px, #fff0 12px) 0 0 / 100% 100% no-repeat var(--m-azul); }
+.m-fila[aria-pressed=true] { background: none; color: inherit; }
+.m-elige { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.m-elige button { display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 0; min-height: 48px; padding: 8px 2px; border: 0; border-radius: var(--m-radio); background: var(--m-claro); color: var(--m-letra); font-size: 14px; font-weight: 600; line-height: 1.2; }
+.m-elige button:hover { background: var(--m-claro2); }
+.m-elige button:is([aria-pressed=true], [aria-checked=true]) { background: var(--m-azul); color: #fff; }
+.m-elige.m-foto { gap: 10px; } .m-elige.m-foto button { padding: 0; background: none; font-size: 15px; }
+.m-foto button > span { display: block; width: 100%; height: 72px; margin-bottom: 2px; border-radius: var(--m-radio); background: var(--m-claro) center / cover; }
+.m-elige.m-foto button:is([aria-pressed=true], [aria-checked=true]) { background: none; color: var(--m-letra); font-weight: 800; }
+.m-foto button:is([aria-pressed=true], [aria-checked=true]) > span { box-shadow: 0 0 0 3px var(--m-esmalte), 0 0 0 6px var(--m-flecha); }
+:is(.m-hoja, .m-barra, #botones, #plano, #nota, #aviso1082) :focus-visible { outline: 3px solid #1d5fa8; outline-offset: 2px; }
+.m-barra :focus-visible { outline-color: #fff; outline-offset: -3px; }
+
+/* --- la barra --- */
+#botones { position: fixed; inset: 0; z-index: 3; pointer-events: none; } #botones > *, #rapidos1056 > button { pointer-events: auto; }
+.m-barra { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; box-sizing: border-box; height: var(--m-barra); padding: 0 4px var(--m-ab); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--m-noche); color: #fff; }
+.m-barra button { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 0; padding: 0; border-radius: 10px; background: none; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.m-barra button:hover { background: #ffffff1a; }
+.m-barra button svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.m-barra button[aria-expanded=true] { background: none; color: var(--m-flecha); }
+.m-barra button[aria-pressed=true] { background: none; } .m-barra button[aria-pressed=true]:not([aria-expanded=true]) svg { color: var(--m-flecha); } /* hay algo encendido en «Ambiente» */
+#botones .m-barra #bJuegos { margin: 7px 5px; gap: 1px; background: var(--m-flecha); color: var(--m-noche); font-weight: 700; } #botones .m-barra #bJuegos:hover { background: #ffca28; }
+.m-barra button[aria-expanded=true]::before { content: ''; position: absolute; left: 50%; top: -1px; margin-left: -12px; border: 12px solid transparent; border-top-color: var(--m-esmalte); border-bottom: 0; }
+.m-barra #bJuegos[aria-expanded=true]::before { top: -8px; }
+.m-barra kbd { position: absolute; right: 12px; top: 5px; min-width: 18px; padding: 0 4px; border-radius: 4px; background: #ffffff2e; font: 700 12px/17px "Segoe UI", system-ui, sans-serif; text-align: center; } #bJuegos kbd { right: 6px; top: 4px; background: #0e1d4726; }
+
+/* --- lo que va suelto: avisar, turbo y timbre --- */
+#rapidos1056 { position: fixed; z-index: 0; right: calc(18px + var(--m-de) + var(--m-lado)); bottom: calc(var(--m-barra) + 18px); display: grid; gap: 10px; pointer-events: none; }
+#rapidos1056 button { min-height: 0; } #rapidos1056 > :is(#bCorre, #bTimbre), #mandosDron > button { width: 70px; height: 70px; min-width: 0 !important; min-height: 0 !important; padding: 0; border-radius: 50%; background: #0e1d47d1; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.1; box-shadow: 0 2px 10px #0b173759; }
+#rapidos1056 > :is(#bCorre, #bTimbre):hover, #mandosDron > button:hover { background: #1d3f94e6; } #mandosDron > button:active, #rapidos1056 > #bTimbre:active { background: var(--m-azul2); }
+#rapidos1056 > #bCorre[aria-pressed=true] { background: var(--m-flecha); color: var(--m-noche); }
+#mandosDron { right: calc(18px + var(--m-de) + var(--m-lado)) !important; bottom: calc(var(--m-barra) + 18px) !important; gap: 10px !important; }
+body:has(#mandosDron:not([hidden])) #rapidos1056 { bottom: calc(var(--m-barra) + 178px); }
+#rapidos1056 > #bAvisar1273 { position: fixed; top: calc(10px + var(--m-ar)); right: calc(12px + var(--m-de) + var(--m-lado)); min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--m-aviso); color: #fff; font-size: 15px; font-weight: 600; } #rapidos1056 > #bAvisar1273:hover { background: #8e3617; }
+body:not(.en-counter) #palanca { bottom: calc(var(--m-barra) + 22px); }
+
+/* --- las hojas --- */
+#horas1299 .m-tit { margin-top: 2px; }
+@media (max-width: 699px) and (min-height: 481px) { #efectos.m-hoja { max-height: max(400px, 54dvh); } } /* de pie, que se vea el cambio en el pueblo; lo demás, deslizando */
+#efectosLista .m-fila:first-of-type { border-top: 0; }
+#efectosFuera { width: 100%; margin-top: 12px; } #efectosFuera:disabled { opacity: .5; cursor: default; }
+#modos1287 .m-elige { gap: 8px; } #modos1287 .m-elige button { gap: 8px; padding: 16px 0 12px; border-radius: 14px; font-size: 16px; font-weight: 700; } #modos1287 .m-elige svg { width: 36px; height: 36px; stroke-width: 1.7; }
+#opciones section { display: block; } #opciones .m-fila:first-of-type { border-top: 0; }
+#opciones #calidad1293 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; border-bottom: 1px solid var(--m-raya); } #calidad1293 h2 { grid-column: 1 / -1; margin: 12px 0 4px; font: 700 16px/1.25 "Segoe UI", system-ui, sans-serif; }
+#calidad1293 > button:not(.m-fila) { min-width: 0; min-height: 48px; padding: 4px 2px; border-radius: var(--m-radio); background: var(--m-claro); font-size: 14.5px; font-weight: 600; } #calidad1293 > button:not(.m-fila):hover { background: var(--m-claro2); } #calidad1293 > button:not(.m-fila)[aria-pressed=true] { background: var(--m-azul); color: #fff; } #calidad1293 .m-fila { grid-column: 1 / -1; border-top: 0; }
+#ayuda1056, #opciones #cuenta1288 { margin: 0 0 12px !important; font-size: 16px !important; line-height: 1.45 !important; } #cuenta1288 button { min-height: 48px; border-radius: var(--m-radio); background: var(--m-claro); font-weight: 600; }
+#juegos1287 .cartas { display: grid; gap: 12px; }
+#juegos1287 .cartas button { position: relative; display: flex; align-items: flex-end; min-height: 132px; padding: 0; overflow: hidden; border-radius: 16px; background: var(--m-azul) center right / cover; color: #fff; text-align: left; }
+#juegos1287 .cartas span { position: relative; box-sizing: border-box; width: 78%; min-height: 132px; padding: 14px 44px 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(90deg, #0e1d47 52%, #0e1d47c4 72%, #0e1d4700); } #juegos1287 b { font-size: 20px; line-height: 1.2; } #juegos1287 small { margin-top: 3px; font-size: 15px; line-height: 1.3; }
+#juegos1287 .cartas svg { position: absolute; right: 18px; top: 50%; width: 76px; height: 76px; margin-top: -38px; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+#bCoche { background-image: url(menu/coche.webp) !important; } #bSala { background-image: url(menu/amigos.webp) !important; } #bCounter { background-image: url(menu/counter.webp) !important; } :is(#bCoche, #bSala, #bCounter) svg { display: none; }
+#aviso { top: calc(118px + var(--m-ar)); bottom: auto; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; z-index: 6; background: var(--m-noche); border-radius: 22px; text-align: center; }
+
+/* --- móvil tumbado: la barra al lado derecho --- */
+@media (max-height: 480px) and (orientation: landscape) {
+  :root { --m-barra: 0px; --m-lado: 88px; }
+  .m-barra { left: auto; top: 0; width: calc(var(--m-lado) + var(--m-de)); height: auto; padding: 3px var(--m-de) 3px 0; grid-template-columns: none; grid-template-rows: repeat(5, minmax(0, 1fr)); }
+  .m-barra button { gap: 1px; } .m-barra button svg { width: 24px; height: 24px; } #botones .m-barra #bJuegos { margin: 3px 7px; }
+  .m-barra button[aria-expanded=true]::before, .m-barra #bJuegos[aria-expanded=true]::before { left: 0; top: 50%; margin: -11px 0 0; border: 11px solid transparent; border-left-color: var(--m-esmalte); border-right: 0; } .m-barra #bJuegos[aria-expanded=true]::before { left: -7px; }
+  .m-hoja { left: auto; right: calc(var(--m-lado) + var(--m-de)); top: 0; bottom: 0; width: min(470px, calc(100vw - var(--m-lado) - var(--m-de) - var(--m-iz) - 12px)); max-height: none; border-radius: var(--m-hoja) 0 0 var(--m-hoja); padding-bottom: 12px; animation-name: m-entra; }
+  @keyframes m-entra { from { transform: translateX(24px); opacity: 0; } }
+  .m-cab { padding: 6px 16px 2px; } .m-tit { margin: 9px 0 5px; } .m-foto button > span { height: 54px; }
+  #modos1287.m-hoja { bottom: auto; padding-bottom: 16px; border-radius: 0 0 0 var(--m-hoja); }
+  #juegos1287 .cartas { gap: 8px; } #juegos1287 .cartas :is(button, span) { min-height: 92px; } #juegos1287 .cartas span { padding-top: 8px; padding-bottom: 10px; }
+  #aviso { top: calc(10px + var(--m-ar)); max-width: calc(100vw - 480px); min-width: 220px; }
+}
+/* --- ordenador y tableta: la barra flota en el centro --- */
+@media (min-width: 700px) and (min-height: 481px) {
+  :root { --m-barra: calc(92px + var(--m-ab)); }
+  .m-barra { left: 50%; right: auto; bottom: calc(14px + var(--m-ab)); width: 580px; margin-left: -290px; height: 68px; padding: 0 4px; border-radius: 18px; box-shadow: 0 6px 24px #0b173759; }
+  .m-hoja { left: 50%; right: auto; width: 580px; margin-left: -290px; bottom: calc(var(--m-barra) + 4px); border-radius: 18px; box-shadow: 0 8px 34px #0b173766; max-height: calc(100dvh - var(--m-barra) - 24px); }
+  .m-barra button[aria-expanded=true]::before { top: -15px; } .m-barra #bJuegos[aria-expanded=true]::before { top: -22px; }
+  #juegos1287 .cartas { grid-template-columns: repeat(2, minmax(0, 1fr)); } #juegos1287 .cartas :is(button, span) { min-height: 172px; } #juegos1287 .cartas span { width: 100%; padding: 14px 16px; background: linear-gradient(0deg, #0e1d47 32%, #0e1d47a8 52%, #0e1d4700 76%); } #juegos1287 .cartas svg { top: 14px; margin: 0; width: 60px; height: 60px; }
+  #juegos1287 #bCounter { grid-column: 1 / -1; } #juegos1287 #bCounter span { width: 62%; background: linear-gradient(90deg, #0e1d47 52%, #0e1d47c4 72%, #0e1d4700); } /* la tercera, a lo ancho */
+}
+@media (pointer: coarse) { .m-barra kbd { display: none; } }
+@media (hover: none) { .m-fila:hover { background: none; } #rapidos1056 > :is(#bCorre, #bTimbre):not([aria-pressed=true]):not(:active):hover, #mandosDron > button:not(:active):hover { background: #0e1d47d1; } } /* el dedo deja el botón como si siguiera encima */
+@media (max-width: 699px) { .m-barra kbd { display: none; } }
+@media (max-width: 370px) { .m-barra button, .m-elige button { font-size: 13px; letter-spacing: -.01em; } #calidad1293 > button:not(.m-fila) { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .m-hoja { animation: none; } }
