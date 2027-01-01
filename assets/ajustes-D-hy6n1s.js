@@ -1,0 +1,1 @@
+var e={},t=t=>Object.assign(e,t),n=(t,n)=>e[t]??n;export{t as n,n as t};

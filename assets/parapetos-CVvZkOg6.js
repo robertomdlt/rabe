@@ -1,0 +1,1 @@
+var e=e=>({...e,fardos:e.fardos.concat(e.parapetos.flat().flatMap(([e,t,n])=>[-1,0,1].map(r=>[e+Math.cos(n*Math.PI/180)*r*.98,t+Math.sin(n*Math.PI/180)*r*.98,n,3])))});export{e as conParapetos};

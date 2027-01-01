@@ -61,7 +61,7 @@ body:has(#mandosDron:not([hidden])) #rapidos1056 { bottom: calc(var(--m-barra) +
 body:not(.en-counter) #palanca { bottom: calc(var(--m-barra) + 22px); }
 
 /* --- las hojas --- */
-#horas1299 .m-tit { margin-top: 2px; }
+#horasMenu .m-tit { margin-top: 2px; }
 @media (max-width: 699px) and (min-height: 481px) { #efectos.m-hoja { max-height: max(400px, 54dvh); } } /* de pie, que se vea el cambio en el pueblo; lo demás, deslizando */
 #efectosLista .m-fila:first-of-type { border-top: 0; }
 #efectosFuera { width: 100%; margin-top: 12px; } #efectosFuera:disabled { opacity: .5; cursor: default; }
